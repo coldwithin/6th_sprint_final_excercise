@@ -56,7 +56,7 @@ func UploadHandler(resp http.ResponseWriter, req *http.Request) {
 	srcFile, _, err := req.FormFile("myFile")
 
 	if err != nil {
-		http.Error(resp, fmt.Sprintf("error while reading form: %s", err.Error()), http.StatusInternalServerError)
+		http.Error(resp, fmt.Sprintf("error while reading form: %s", err.Error()), http.StatusBadRequest)
 		return
 	}
 
